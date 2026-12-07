@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Fácil</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f2;
+    color: #222;
+    font-size: 18px;
+}
+
+header {
+    background: #087d50;
+    color: white;
+    padding: 28px 18px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 0;
+    font-size: 17px;
+}
+
+main {
+    max-width: 650px;
+    margin: auto;
+    padding: 18px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+h2 {
+    font-size: 23px;
+    color: #087d50;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 17px 0 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    font-size: 18px;
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #087d50;
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    opacity: .8;
+}
+
+button.secondary {
+    background: #e6f3ec;
+    color: #087d50;
+    border: 2px solid #087d50;
+}
+
+button.danger {
+    background: #b83232;
+}
+
+.item {
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.item strong {
+    color: #087d50;
+}
+
+.item button {
+    font-size: 16px;
+}
+
+.status {
+    background: #e6f3ec;
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    color: #666;
+    padding: 20px;
+    font-size: 15px;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>💚 WhatsApp Fácil</h1>
+    <p>Suas mensagens, sempre na hora certa!</p>
+</header>
+
+<main>
+
+<section class="card">
+    <h2>📱 Meu WhatsApp</h2>
+
+    <p>Informe seu número de WhatsApp com DDD.</p>
+
+    <label for="meuNumero">Seu número:</label>
+    <input id="meuNumero" type="tel"
+    placeholder="Ex: 11987654321">
+
+    <button onclick="salvarNumero()">Salvar meu número</button>
+
+    <div id="numeroStatus" class="status">
+        Nenhum número cadastrado.
+    </div>
+</section>
+
+<section class="card">
+    <h2>👥 Meus contatos</h2>
+
+    <label for="nomeContato">Nome do contato:</label>
+    <input id="nomeContato" type="text"
+    placeholder="Ex: Maria">
+
+    <label for="numeroContato">WhatsApp com DDD:</label>
+    <input id="numeroContato" type="tel"
+    placeholder="Ex: 11987654321">
+
+    <button onclick="adicionarContato()">
+        + Adicionar contato
+    </button>
+
+    <button class="secondary" onclick="importarContatos()">
+        📇 Escolher contatos do celular
+    </button>
+
+    <div id="listaContatos"></div>
+</section>
+
+<section class="card">
+    <h2>✉️ Agendar mensagem</h2>
+
+    <label for="destinatario">Para quem deseja enviar?</label>
+    <select id="destinatario">
+        <option value="">Escolha um contato</option>
+    </select>
+
+    <label for="mensagem">Escreva sua mensagem:</label>
+    <textarea id="mensagem"
+    placeholder="Digite aqui sua mensagem..."></textarea>
+
+    <label for="dataHora">Quando deseja enviar?</label>
+    <input id="dataHora" type="datetime-local">
+
+    <button onclick="agendarMensagem()">
+        🕒 Agendar mensagem
+    </button>
+
+    <div id="agendamentoStatus" class="status">
+        Escolha um contato e programe sua mensagem.
+    </div>
+</section>
+
+<section class="card">
+    <h2>📅 Minhas mensagens agendadas</h2>
+
+    <div id="listaAgendamentos">
+        Nenhuma mensagem agendada.
+    </div>
+</section>
+
+<section class="card">
+    <h2>🔔 Mensagens para enviar</h2>
+
+    <p>
+        Quando chegar o horário, suas mensagens
+        aparecerão aqui.
+    </p>
+
+    <div id="mensagensPendentes"></div>
+</section>
+
+<section class="card">
+    <h2>❓ Precisa de ajuda?</h2>
+
+    <p>
+        1. Cadastre seu contato.
+    </p>
+
+    <p>
+        2. Escolha para quem deseja mandar uma mensagem.
+    </p>
+
+    <p>
+        3. Escreva o texto.
+    </p>
+
+    <p>
+        4. Escolha o dia e o horário.
+    </p>
+
+    <p>
+        5. Aguarde o aviso e toque em ENVIAR.
+    </p>
+
+    <button class="secondary" onclick="pedirNotificacao()">
+        🔔 Ativar notificações
+    </button>
+</section>
+
+</main>
+
+<footer>
+    WhatsApp Fácil © 2026<br>
+    Simples, acessível e feito para todos.
+</footer>
+
+<script>
+
+// DADOS SALVOS NO APARELHO
+
+let contatos = JSON.parse(
+    localStorage.getItem("contatos") || "[]"
+);
+
+let agendamentos = JSON.parse(
+    localStorage.getItem("agendamentos") || "[]"
+);
+
+let meuNumero = localStorage.getItem("meuNumero") || "";
+
+// FORMATAÇÃO DO TELEFONE
+
+function limparNumero(numero) {
+    let n = numero.replace(/\D/g, "");
+
+    if (n.startsWith("55")) {
+        return n;
+    }
+
+    return "55" + n;
+}
+
+// SALVAR NÚMERO DO USUÁRIO
+
+function salvarNumero() {
+    meuNumero = document.getElementById("meuNumero").value;
+
+    if (!meuNumero.trim()) {
+        alert("Digite seu número primeiro.");
+        return;
+    }
+
+    localStorage.setItem("meuNumero", meuNumero);
+
+    document.getElementById("numeroStatus").innerText =
+        "Seu número foi salvo com sucesso!";
+
+}
+
+// ADICIONAR CONTATO
+
+function adicionarContato() {
+    const nome = document.getElementById("nomeContato").value.trim();
+    const numero = document.getElementById("numeroContato").value.trim();
+
+    if (!nome || numero.replace(/\D/g, "").length < 10) {
+        alert("Confira o nome e o número com DDD.");
+        return;
+    }
+
+    contatos.push({
+        id: Date.now(),
+        nome: nome,
+        numero: limparNumero(numero)
+    });
+
+    salvarDados();
+    atualizarContatos();
+
+    document.getElementById("nomeContato").value = "";
+    document.getElementById("numeroContato").value = "";
+
+    alert("Contato adicionado com sucesso!");
+}
+
+// IMPORTAR CONTATOS DO CELULAR
+
+async function importarContatos() {
+    if (!("contacts" in navigator) ||
+        !navigator.contacts.select) {
+        alert(
+            "Seu navegador não permite selecionar contatos. " +
+            "Você pode adicioná-los manualmente."
+        );
+        return;
+    }
+
+    try {
+        const selecionados = await navigator.contacts.select(
+            ["name", "tel"],
+            { multiple: true }
+        );
+
+        selecionados.forEach(c => {
+            if (!c.tel || !c.tel[0]) return;
+
+            const nome = c.name?.[0] || "Contato";
+            const numero = c.tel[0];
+
+            const telefone = limparNumero(numero);
+
+            if (!contatos.some(x => x.numero === telefone)) {
+                contatos.push({
+                    id: Date.now() + Math.random(),
+                    nome,
+                    numero: telefone
+                });
+            }
+        });
+
+        salvarDados();
+        atualizarContatos();
+
+        alert("Contatos selecionados!");
+
+    } catch (erro) {
+        alert("Não foi possível acessar os contatos.");
+    }
+}
+
+// ATUALIZAR LISTA DE CONTATOS
+
+function atualizarContatos() {
+    const lista = document.getElementById("listaContatos");
+    const select = document.getElementById("destinatario");
+
+    lista.innerHTML = "";
+    select.innerHTML = '<option value="">Escolha um contato</option>';
+
+    contatos.forEach(c => {
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const nome = document.createElement("strong");
+        nome.textContent = c.nome;
+
+        const telefone = document.createElement("p");
+        telefone.textContent = "+" + c.numero;
+
+        const excluir = document.createElement("button");
+        excluir.className = "danger";
+        excluir.textContent = "Excluir contato";
+
+        excluir.onclick = () => {
+            if (confirm("Deseja excluir este contato?")) {
+                contatos = contatos.filter(x => x.id !== c.id);
+                salvarDados();
+                atualizarContatos();
+            }
+        };
+
+        item.append(nome, telefone, excluir);
+        lista.appendChild(item);
+
+        const opcao = document.createElement("option");
+        opcao.value = c.id;
+        opcao.textContent = c.nome;
+
+        select.appendChild(opcao);
+    });
+}
+
+// AGENDAR MENSAGEM
+
+function agendarMensagem() {
+    const id = Number(document.getElementById("destinatario").value);
+    const texto = document.getElementById("mensagem").value.trim();
+    const data = document.getElementById("dataHora").value;
+
+    const contato = contatos.find(c => c.id === id);
+
+    if (!contato || !texto || !data) {
+        alert("Preencha todos os campos.");
+        return;
+    }
+
+    const horario = new Date(data).getTime();
+
+    if (horario <= Date.now()) {
+        alert("Escolha uma data e horário no futuro.");
+        return;
+    }
+
+    agendamentos.push({
+        id: Date.now(),
+        contatoId: contato.id,
+        nome: contato.nome,
+        numero: contato.numero,
+        texto: texto,
+        horario: horario,
+        avisado: false
+    });
+
+    salvarDados();
+    atualizarAgendamentos();
+
+    document.getElementById("mensagem").value = "";
+
+    document.getElementById("agendamentoStatus").innerText =
+        "Mensagem agendada com sucesso!";
+
+}
+
+// EXIBIR AGENDAMENTOS
+
+function atualizarAgendamentos() {
+    const lista = document.getElementById("listaAgendamentos");
+    lista.innerHTML = "";
+
+    if (agendamentos.length === 0) {
+        lista.textContent = "Nenhuma mensagem agendada.";
+        return;
+    }
+
+    agendamentos.forEach(a => {
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const data = new Date(a.horario).toLocaleString("pt-BR");
+
+        const titulo = document.createElement("strong");
+        titulo.textContent = "👤 " + a.nome;
+
+        const horario = document.createElement("p");
+        horario.textContent = "📅 " + data;
+
+        const mensagem = document.createElement("p");
+        mensagem.textContent = a.texto;
+
+        const excluir = document.createElement("button");
+        excluir.className = "danger";
+        excluir.textContent = "Cancelar agendamento";
+
+        excluir.onclick = () => {
+            if (confirm("Cancelar esta mensagem?")) {
+                agendamentos = agendamentos.filter(x => x.id !== a.id);
+                salvarDados();
+                atualizarAgendamentos();
+                verificarMensagens();
+            }
+        };
+
+        item.append(titulo, horario, mensagem, excluir);
+        lista.appendChild(item);
+    });
+}
+
+// VERIFICAR HORÁRIOS
+
+function verificarMensagens() {
+    const agora = Date.now();
+    const pendentes = document.getElementById("mensagensPendentes");
+
+    pendentes.innerHTML = "";
+
+    const vencidas = agendamentos.filter(
+        a => a.horario <= agora
+    );
+
+    if (vencidas.length === 0) {
+        pendentes.textContent =
+            "Nenhuma mensagem aguardando envio.";
+        return;
+    }
+
+    vencidas.forEach(a => {
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const titulo = document.createElement("strong");
+        titulo.textContent = "🔔 Hora de enviar para " + a.nome;
+
+        const texto = document.createElement("p");
+        texto.textContent = a.texto;
+
+        const enviar = document.createElement("button");
+        enviar.textContent = "📲 ABRIR WHATSAPP E ENVIAR";
+
+        enviar.onclick = () => {
+            const url =
+                "https://wa.me/" + a.numero +
+                "?text=" + encodeURIComponent(a.texto);
+
+            window.open(url, "_blank");
+        };
+
+        const concluir = document.createElement("button");
+        concluir.className = "secondary";
+        concluir.textContent = "Marcar como concluída";
+
+        concluir.onclick = () => {
+            agendamentos = agendamentos.filter(x => x.id !== a.id);
+            salvarDados();
+            atualizarAgendamentos();
+            verificarMensagens();
+        };
+
+        item.append(titulo, texto, enviar, concluir);
+        pendentes.appendChild(item);
+
+        if (!a.avisado) {
+            a.avisado = true;
+
+            if ("Notification" in window &&
+                Notification.permission === "granted") {
+                new Notification("WhatsApp Fácil", {
+                    body: "Está na hora de enviar uma mensagem para " + a.nome
+                });
+            }
+        }
+    });
+
+    salvarDados();
+}
+
+// NOTIFICAÇÕES
+
+async function pedirNotificacao() {
+    if (!("Notification" in window)) {
+        alert("Este navegador não suporta notificações.");
+        return;
+    }
+
+    const resultado = await Notification.requestPermission();
+
+    alert(
+        resultado === "granted"
+        ? "Notificações ativadas!"
+        : "Permissão de notificações não concedida."
+    );
+}
+
+// SALVAR DADOS
+
+function salvarDados() {
+    localStorage.setItem("contatos", JSON.stringify(contatos));
+    localStorage.setItem("agendamentos", JSON.stringify(agendamentos));
+}
+
+// INICIALIZAÇÃO
+
+if (meuNumero) {
+    document.getElementById("meuNumero").value = meuNumero;
+    document.getElementById("numeroStatus").innerText =
+        "Seu número está cadastrado.";
+}
+
+atualizarContatos();
+atualizarAgendamentos();
+verificarMensagens();
+
+// Verificação enquanto o aplicativo estiver aberto
+
+setInterval(verificarMensagens, 10000);
+
+</script>
+
+</body>
+</html>
